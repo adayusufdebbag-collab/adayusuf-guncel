@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ada Yusuf Debbağ — Freelance Yazılım & Web Tasarım</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111114' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-weight='700' font-size='18' fill='%23F5F5F7'%3E%26lt;ayd/%26gt;%3C/text%3E%3Ccircle cx='50' cy='14' r='4' fill='%2322C55E'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090B;
+      --card: #111114;
+      --card-hover: #16161B;
+      --text: #F5F5F7;
+      --muted: #8E8E95;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(255, 255, 255, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-animated {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: -64px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+      animation: gridMove 14s linear infinite;
+    }
+
+    .bg-glow {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, rgba(99, 102, 241, 0.06) 45%, transparent 70%);
+      filter: blur(32px);
+      animation: glowFloat 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(48px, 48px, 0); }
+    }
+
+    @keyframes glowFloat {
+      0% { transform: translate3d(-60%, -20px, 0) scale(0.95); }
+      100% { transform: translate3d(-40%, 40px, 0) scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-grid, .bg-glow { animation: none; }
+    }
+
+    header, main {
+      position: relative;
+      z-index: 10;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #09090B;
+      z-index: 60;
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: #131318;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .logo:hover .logo-badge {
+      border-color: rgba(96, 165, 250, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .logo-badge .p { color: #60A5FA; }
+    .logo-badge .s { color: #22C55E; margin: 0 1px; }
+
+    .logo-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+      flex-shrink: 0;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    nav.desktop-nav { display: flex; gap: 6px; align-items: center; }
+
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active { color: var(--text); background: var(--card); border-color: var(--border); }
+
+    .mobile-nav {
+      display: none;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px 12px;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .drawer-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      position: relative;
+      z-index: 110;
+    }
+
+    .drawer-btn:hover { border-color: var(--border-hover); background: var(--card-hover); }
+
+    .drawer-btn span {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .drawer-btn.active span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .drawer-btn.active span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .side-drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: min(410px, calc(100vw - 24px));
+      background: #111115;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      transform: translate3d(calc(100% + 24px), 0, 0);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .side-drawer.open { transform: translate3d(0, 0, 0); }
+
+    .drawer-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .drawer-about h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.3rem; margin-bottom: 10px; }
+    .drawer-about p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 22px; }
+
+    .service-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .service-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+    }
+    .service-item strong { display: block; font-size: 0.88rem; color: var(--text); margin-bottom: 3px; }
+    .service-item span { font-size: 0.8rem; color: var(--muted); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #D4D4D8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 20px;
+    }
+
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; }
+
+    main {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 24px;
+      display: flex;
+      align-items: center;
+    }
+
+    .page { display: none; width: 100%; animation: pageIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .page.active { display: block; }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 44px; align-items: center; }
+
+    .pill-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #B8B8C2;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    h1 span { color: var(--muted); font-weight: 600; display: block; }
+    .hero-desc { font-size: 1.02rem; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+
+    .why-note {
+      background: rgba(17, 17, 20, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .why-note strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-primary { background: var(--text); color: var(--bg); }
+    .btn-primary:hover { transform: translateY(-2px); background: #E4E4E8; }
+    .btn-ghost { background: var(--card); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { transform: translateY(-2px); background: var(--card-hover); border-color: var(--border-hover); }
+
+    .photo-box {
+      position: relative;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-photo {
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: #0c0c0f;
+    }
+
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .project-photo img { object-position: center; }
+    .project-photo img.contain-fit { object-fit: contain; padding: 6px; }
+
+    .photo-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      gap: 8px;
+    }
+
+    .photo-box.empty .photo-placeholder { display: flex; }
+    .photo-box.empty img { display: none; }
+
+    .gallery-switcher {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .gallery-btn:hover { color: var(--text); border-color: var(--border-hover); }
+    .gallery-btn.active { color: var(--text); background: var(--card-hover); border-color: var(--border-hover); }
+
+    .section-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }
+    .bento-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+    .card {
+      background: rgba(17, 17, 20, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .card-full { grid-column: 1 / -1; margin-top: 16px; }
+
+    .card-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 4px; }
+    .card-org { font-size: 0.9rem; color: #D4D4D8; margin-bottom: 12px; font-weight: 500; }
+    .card p { font-size: 0.92rem; color: var(--muted); line-height: 1.65; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag { font-size: 0.78rem; color: #D4D4D8; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03); }
+
+    .socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      max-width: 100%;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social-pill:hover { background: var(--card-hover); border-color: var(--border-hover); transform: translateY(-2px); }
+    .social-pill svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; transition: transform 0.2s ease; }
+    .social-pill:hover svg { transform: scale(1.1); }
+    .social-pill span { overflow-wrap: anywhere; }
+
+    .social-pill.li:hover {
+      color: #38BDF8;
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.08);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.14);
+    }
+
+    .social-pill.gh:hover {
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+    }
+
+    .social-pill.ig:hover {
+      color: #F472B6;
+      border-color: rgba(244, 114, 182, 0.55);
+      background: rgba(244, 114, 182, 0.08);
+      box-shadow: 0 8px 20px rgba(244, 114, 182, 0.14);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-box {
+      background: #111115;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.92) translateY(18px);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.open .modal-box { transform: scale(1) translateY(0); }
+
+    .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.12rem; }
+
+    .modal-close {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-body { padding: 24px; overflow-y: auto; font-size: 0.92rem; color: #B4B4BC; line-height: 1.7; }
+    .bday-note-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .bday-form { display: flex; flex-direction: column; gap: 12px; }
+    .bday-form label { font-size: 0.78rem; color: var(--muted); margin-bottom: -6px; }
+
+    .bday-form input, .bday-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #0A0A0C;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .bday-form input:focus, .bday-form textarea:focus { border-color: var(--border-hover); }
+    .bday-status { font-size: 0.85rem; color: #86EFAC; display: none; text-align: center; }
+
+    .cookie-banner {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 1040px;
+      margin: 0 auto;
+      background: #141418;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 22px;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      animation: pageIn 0.35s ease forwards;
+    }
+
+    .cookie-banner.show { display: flex; }
+    .cookie-text { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+    .cookie-text strong { color: var(--text); font-weight: 600; }
+    .cookie-link { color: var(--text); text-decoration: underline; background: none; border: none; font: inherit; cursor: pointer; padding: 0; }
+    .cookie-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .cookie-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: background 0.2s ease;
+    }
+
+    .cookie-accept { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .cookie-accept:hover { background: #E4E4E8; }
+    .cookie-decline { background: transparent; color: var(--muted); }
+    .cookie-decline:hover { color: var(--text); background: var(--card-hover); }
+
+    .kvkk-body h4 { color: var(--text); font-size: 0.95rem; margin: 16px 0 6px; }
+    .kvkk-body h4:first-child { margin-top: 0; }
+    .kvkk-body ul { padding-left: 18px; margin: 6px 0; }
+
+    footer {
+      position: relative;
+      z-index: 20;
+      border-top: 1px solid var(--border);
+      padding: 20px 24px;
+      background: #09090B;
+      box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.5);
+    }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); }
+    .footer-link-btn { color: var(--muted); background: none; border: none; font: inherit; cursor: pointer; text-decoration: underline; }
+    .footer-link-btn:hover { color: var(--text); }
+
+    @media (max-width: 780px) {
+      .nav-inner { padding: 14px 16px; }
+      nav.desktop-nav { display: none; }
+      .mobile-nav { display: flex; }
+      main { padding: 28px 16px; }
+      .hero-grid, .bento-grid { grid-template-columns: 1fr; gap: 24px; }
+      .photo-box { aspect-ratio: 1 / 1; max-width: 280px; margin: 0 auto; width: 100%; }
+      .project-photo { max-width: 100%; aspect-ratio: 16 / 9; }
+      .card { padding: 20px; }
+      .cookie-banner { flex-direction: column; align-items: flex-start; left: 12px; right: 12px; bottom: 12px; }
+      .cookie-actions { width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animated" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+    <div class="drawer-about">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Freelance projelere açık
+      </div>
+
+      <div class="drawer-label">Hakkımda</div>
+      <h3>Ada Yusuf Debbağ</h3>
+      <p>
+        Yazılım Geliştirme eğitimi alıyor ve aynı zamanda üniversite bünyesinde stajyer öğrenci olarak çalışıyorum. Bireysel ve kurumsal müşteriler için modern web siteleri tasarlıyor, yazılım projeleri geliştiriyorum. Yıllardır sürdürdüğüm yüzme antrenmanlarındaki disiplini her teslimata yansıtıyorum.
+      </p>
+
+      <div class="drawer-label">Neler Yapıyorum?</div>
+      <div class="service-list">
+        <div class="service-item">
+          <strong>Web Tasarım & Ön Yüz Geliştirme</strong>
+          <span>Kişisel portfolyolar, tanıtım siteleri ve responsive arayüzler</span>
+        </div>
+        <div class="service-item">
+          <strong>Yazılım & Veritabanı Projeleri</strong>
+          <span>Python, Java, MySQL ve SQLite tabanlı uygulamalar</span>
+        </div>
+        <div class="service-item">
+          <strong>Dijital Görsel & İçerik Tasarımı</strong>
+          <span>Adobe Photoshop ve Premiere Pro ile marka görselleri</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="drawer-label">Bağlantılar</div>
+      <div class="socials" style="margin-top: 0;">
+        <a href="https://www.linkedin.com/in/aydebbag/" target="_blank" rel="noopener noreferrer" class="social-pill li">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/adayusufdebbag-collab" target="_blank" rel="noopener noreferrer" class="social-pill gh">
+          <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.instagram.com/adayusufdebbag/" target="_blank" rel="noopener noreferrer" class="social-pill ig">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="bdayModalBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="18. Yaş Hatıra Notu">
+      <div class="modal-header">
+        <h3>Bugün 18 Yaşıma Girdim (v18.0)</h3>
+        <button type="button" class="modal-close" id="bdayClose" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 14px;">
+          Bugün hayatımda yeni bir sayfa açıyorum. Çocukluktan bugüne kadar geçen 18 yılın ardından, emeğimin ve hayallerimin ilk adımı olan kendi web sitemi tam bugün yayına alıyorum. Eğer şu an buradaysan, bu anıma tanıklık ediyorsun demektir.
+        </p>
+        <div class="bday-note-box">
+          <strong>Küçük bir rica:</strong> İleride dönüp okuduğumda beni gülümsetecek, bu günden bana bir hatıra kalacak birkaç cümle yazmak ister misin? Lütfen <strong>gerçek ismini</strong> paylaşmayı unutma; yazdıkların doğrudan benim kişisel e-postama ulaşacak.
+        </div>
+
+        <form class="bday-form" id="bdayForm">
+          <label for="visitorName">Gerçek İsmin</label>
+          <input type="text" id="visitorName" placeholder="Adın Soyadın" required />
+          <label for="visitorMsg">Bana Bırakacağın Not</label>
+          <textarea id="visitorMsg" rows="4" placeholder="18. yaşım için bir hatıra veya söylemek istediğin bir şey..." required></textarea>
+          <button type="submit" class="btn btn-primary" id="bdaySubmitBtn" style="justify-content: center; margin-top: 4px;">Notu Gönder</button>
+          <div class="bday-status" id="bdayStatus">Notun bana ulaştı, çok teşekkür ederim!</div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="kvkkModalBackdrop">
+    <div class="modal-box" style="max-width: 680px;" role="dialog" aria-modal="true" aria-label="KVKK ve Çerez Aydınlatma Metni">
+      <div class="modal-header">
+        <h3>KVKK & Çerez Aydınlatma Metni</h3>
+        <button type="button" class="modal-close" id="kvkkClose" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body kvkk-body">
+        <h4>1. Veri Sorumlusu</h4>
+        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, adayusufdebbag.com web sitesini ziyaret etmeniz kapsamında işlenen sınırlı kişisel veriler, veri sorumlusu sıfatıyla Ada Yusuf Debbağ tarafından aşağıda açıklanan çerçevede işlenmektedir.</p>
+
+        <h4>2. Çerezlerin (Cookies) Kullanım Amacı ve Türleri</h4>
+        <p>Web sitemizde kullanıcı deneyimini iyileştirmek ve tercihlerinizi tarayıcınızda saklamak amacıyla yalnızca aşağıdaki çerez/yerel depolama verileri kullanılmaktadır:</p>
+        <ul>
+          <li><strong>Zorunlu ve Tercih Çerezleri:</strong> Sitenin düzgün çalışması ve çerez bilgilendirme penceresinin gösterimi amacıyla kullanılır.</li>
+          <li><strong>Üçüncü Taraf Bağlantıları:</strong> Sitede yer alan LinkedIn, GitHub ve Instagram bağlantıları ilgili platformların kendi gizlilik ve çerez politikalarına tabidir.</li>
+        </ul>
+
+        <h4>3. Kişisel Verilerin İşlenme Hukuki Sebebi</h4>
+        <p>İletişim kanalları üzerinden tarafımıza ulaşmanız halinde paylaştığınız ad, soyad, e-posta adresi ve mesaj içeriği; KVKK’nın 5. maddesinin 2. fıkrası kapsamında yalnızca talebinize yanıt vermek amacıyla işlenir, üçüncü kişilerle izniniz olmaksızın paylaşılmaz.</p>
+
+        <h4>4. KVKK Madde 11 Kapsamındaki Haklarınız</h4>
+        <p>KVKK’nın 11. maddesi uyarınca kişisel verilerinizle ilgili bilgi talep etme, düzeltme veya silinmesini isteme haklarına sahipsiniz. Taleplerinizi <strong>adayusufdebbag@gmail.com</strong> adresine iletebilirsiniz.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Çerez ve KVKK Bildirimi">
+    <div class="cookie-text">
+      <strong>Çerezler & KVKK Bilgilendirmesi:</strong> Bu web sitesi, temel site işlevlerini sağlamak amacıyla 6698 sayılı KVKK’ya uygun şekilde zorunlu çerez bilgilendirmesi sunar. Detaylı bilgi için <button type="button" class="cookie-link" id="openKvkkFromBanner">KVKK & Çerez Aydınlatma Metni</button>’ni inceleyebilirsiniz.
+    </div>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn cookie-decline" id="cookieDecline">Yalnızca Zorunlu</button>
+      <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Tümünü Kabul Et</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="logo" data-page="home">
+        <span class="logo-badge"><span class="p">&lt;</span>ayd<span class="s">/</span><span class="p">&gt;</span></span>
+        <span>Ada Yusuf Debbağ</span>
+        <span class="logo-live-dot" title="Aktif"></span>
+      </a>
+      <div class="nav-right">
+        <nav class="desktop-nav">
+          <button type="button" class="nav-tab active" data-page="home">Ana Sayfa</button>
+          <button type="button" class="nav-tab" data-page="deneyim">Deneyim</button>
+          <button type="button" class="nav-tab" data-page="projeler">Projeler</button>
+          <button type="button" class="nav-tab" data-page="iletisim">İletişim</button>
+        </nav>
+        <button class="drawer-btn" id="drawerBtn" aria-label="Hakkımda ve Hizmetler Panelini Aç">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav">
+      <button type="button" class="nav-tab active" data-page="home">Ana Sayfa</button>
+      <button type="button" class="nav-tab" data-page="deneyim">Deneyim</button>
+      <button type="button" class="nav-tab" data-page="projeler">Projeler</button>
+      <button type="button" class="nav-tab" data-page="iletisim">İletişim</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="hero-grid">
+        <div>
+          <span class="pill-tag">Freelance Web Tasarım & Yazılım Geliştirme</span>
+          <h1>
+            Ada Yusuf Debbağ.
+            <span>Kod yazar, arayüz tasarlar, proje üretirim.</span>
+          </h1>
+          <p class="hero-desc">
+            Yazılım Geliştirme alanında öğrenim görüyor ve stajyer olarak çalışıyorum. Bireysel ve kurumsal projeler için modern web siteleri tasarlıyor, Python ve Java ile yazılımlar geliştiriyor, aktif yüzme sporundan gelen disiplini işime taşıyorum.
+          </p>
+          <div class="why-note">
+            <strong>Neden bu siteyi açtım?</strong>
+            Yaptığım web tasarımlarını, geliştirdiğim projeleri ve iletişim kanallarımı dağınık yerlerde bırakmak yerine tek, sade bir alanda toplamak istedim. Hem freelance işlerde referans gösterebileceğim net bir vitrin hem de kendi emeğimle yayına aldığım ilk kişisel alanım olsun diye kurdum.
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-page="projeler">Projelerimi İncele</button>
+            <button type="button" class="btn btn-ghost" id="openDrawerHero">Hakkımda & Hizmetler</button>
+          </div>
+          <div class="hero-socials" aria-label="Sosyal medya bağlantıları">
+            <a href="https://www.linkedin.com/in/aydebbag/" target="_blank" rel="noopener noreferrer" class="social-pill li">
+              <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/adayusufdebbag-collab" target="_blank" rel="noopener noreferrer" class="social-pill gh">
+              <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.instagram.com/adayusufdebbag/" target="_blank" rel="noopener noreferrer" class="social-pill ig">
+              <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="photo-box" id="profilePhotoBox">
+          <img src="images/profil.jpg" alt="Ada Yusuf Debbağ" onload="this.parentElement.classList.remove('empty')" onerror="this.parentElement.classList.add('empty')" />
+          <div class="photo-placeholder">
+            <strong>Profil Fotoğrafı Alanı</strong>
+            <span>images/profil.jpg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-deneyim">
+      <h2 class="section-title">Deneyim & Eğitim</h2>
+      <p class="section-sub">Staj sürecim, okul eğitimim ve aktif kullandığım teknolojiler.</p>
+
+      <div class="bento-grid">
+        <article class="card">
+          <div class="card-meta">
+            <span>Eyl 2026 – Devam ediyor</span>
+            <span>Staj</span>
+          </div>
+          <h3>Stajyer Öğrenci</h3>
+          <div class="card-org">Sakarya Üniversitesi</div>
+          <p>Yazılım Geliştirme mesleki eğitimim kapsamında üniversite bünyesinde stajyer öğrenci olarak görev alıyor, gerçek iş süreçlerini deneyimliyorum.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span>Eyl 2023 – Haz 2027</span>
+            <span>Mesleki Eğitim</span>
+          </div>
+          <h3>Bilişim Teknolojileri / Yazılım Geliştirme</h3>
+          <div class="card-org">Serdivan Farabi Mesleki ve Teknik Anadolu Lisesi</div>
+          <p>Python, MySQL, Java, web programlama ve veritabanı yönetimi alanlarında uygulamalı mesleki eğitim görüyorum.</p>
+        </article>
+      </div>
+
+      <div class="card card-full">
+        <h3>Kullandığım Araçlar & Teknolojiler</h3>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">Visual Studio Code</span>
+          <span class="tag">Adobe Photoshop</span>
+          <span class="tag">Adobe Premiere Pro</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-projeler">
+      <h2 class="section-title">Projeler & Girişimler</h2>
+      <p class="section-sub">Ekipçe ve bireysel olarak hayata geçirdiğim çalışmalar.</p>
+
+      <div class="bento-grid">
+        <article class="card">
+          <div class="photo-box project-photo empty" id="lezzetPhotoBox">
+            <img id="lezzetMainImg" src="images/lezzet-atlasi.jpg" alt="Lezzet Atlası" onload="this.parentElement.classList.remove('empty')" onerror="this.parentElement.classList.add('empty')" />
+            <div class="photo-placeholder">
+              <strong>Proje Görseli</strong>
+              <span>images/lezzet-atlasi.jpg</span>
+            </div>
+          </div>
+          <div class="gallery-switcher" role="group" aria-label="Lezzet Atlası ekranları">
+            <button type="button" class="gallery-btn active" data-lezzet-src="images/lezzet-atlasi.jpg" data-fit="cover">Web Tanıtım</button>
+            <button type="button" class="gallery-btn" data-lezzet-src="images/lezzet-atlasi-mobil-1.jpg" data-fit="contain">Ana Ekran</button>
+            <button type="button" class="gallery-btn" data-lezzet-src="images/lezzet-atlasi-mobil-2.jpg" data-fit="contain">Tarif Ekle</button>
+          </div>
+          <div class="card-meta">
+            <span>Eki 2025 – Haz 2026</span>
+            <span>6 Kişilik Ekip</span>
+          </div>
+          <h3>Lezzet Atlası</h3>
+          <div class="card-org">Co-Founder & Web Designer</div>
+          <p>Okul projesi olarak 6 kişilik ekiple geliştirdiğimiz yemek tarifi platformu. Web arayüzünü tasarlayıp sosyal medya içeriklerini yönettim; ekipçe Java ve SQLite kullanarak Android uygulamasını geliştirdik.</p>
+          <div class="tags">
+            <span class="tag">Web Tasarım</span>
+            <span class="tag">Java</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Android</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo-box project-photo empty" id="aydDigitalPhotoBox">
+            <img id="aydDigitalMainImg" class="contain-fit" src="images/ayd-18-mart.png" alt="Ada Yusuf Digital" onload="this.parentElement.classList.remove('empty')" onerror="this.parentElement.classList.add('empty')" />
+            <div class="photo-placeholder">
+              <strong>Proje Görseli</strong>
+              <span>images/ayd-18-mart.png</span>
+            </div>
+          </div>
+          <div class="gallery-switcher" role="group" aria-label="Ada Yusuf Digital tasarımları">
+            <button type="button" class="gallery-btn active" data-ayd-src="images/ayd-18-mart.png">18 Mart</button>
+            <button type="button" class="gallery-btn" data-ayd-src="images/ayd-19-mayis.png">19 Mayıs</button>
+            <button type="button" class="gallery-btn" data-ayd-src="images/ayd-29-ekim.png">29 Ekim</button>
+            <button type="button" class="gallery-btn" data-ayd-src="images/ayd-ataturk.png">Atatürk</button>
+            <button type="button" class="gallery-btn" data-ayd-src="images/ayd-seker-bayrami.png">Şeker Bayramı</button>
+          </div>
+          <div class="card-meta">
+            <span>Mar 2019 – May 2023</span>
+            <span>Dijital Medya</span>
+          </div>
+          <h3>Ada Yusuf Digital</h3>
+          <div class="card-org">Founder & Content Creator</div>
+          <p>Instagram ve X üzerinden görsel tasarımlar ve dijital içerikler ürettiğim, içerik üretimi ve kitle iletişimi deneyimi kazandığım kişisel projem.</p>
+          <div class="tags">
+            <span class="tag">Adobe Photoshop</span>
+            <span class="tag">Premiere Pro</span>
+            <span class="tag">İçerik Tasarımı</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-iletisim">
+      <div class="card">
+        <h2 class="section-title">İletişim</h2>
+        <p class="section-sub" style="margin-bottom: 12px;">Freelance projeler, iş birlikleri veya web tasarım talepleri için bana doğrudan ulaşabilirsin.</p>
+
+        <div class="socials">
+          <button type="button" class="social-pill" id="copyEmailBtn">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span id="copyEmailText">adayusufdebbag@gmail.com (Kopyala)</span>
+          </button>
+
+          <a href="https://www.linkedin.com/in/aydebbag/" target="_blank" rel="noopener noreferrer" class="social-pill li">
+            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a href="https://github.com/adayusufdebbag-collab" target="_blank" rel="noopener noreferrer" class="social-pill gh">
+            <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span>GitHub</span>
+          </a>
+
+          <a href="https://www.instagram.com/adayusufdebbag/" target="_blank" rel="noopener noreferrer" class="social-pill ig">
+            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Ada Yusuf Debbağ</span>
+      <button type="button" class="footer-link-btn" id="openKvkkFromFooter">KVKK & Çerez Politikası</button>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function switchPage(pageId) {
+      document.querySelectorAll('.page').forEach((p) => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+      toggleDrawer(false);
+    }
+
+    document.querySelectorAll('[data-page]').forEach((el) => {
+      el.addEventListener('click', () => switchPage(el.dataset.page));
+    });
+
+    const drawerBtn = document.getElementById('drawerBtn');
+    const openDrawerHero = document.getElementById('openDrawerHero');
+    const sideDrawer = document.getElementById('sideDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+    function toggleDrawer(forceOpen) {
+      const isOpen = typeof forceOpen === 'boolean' ? forceOpen : !sideDrawer.classList.contains('open');
+      sideDrawer.classList.toggle('open', isOpen);
+      drawerBackdrop.classList.toggle('open', isOpen);
+      drawerBtn.classList.toggle('active', isOpen);
+      sideDrawer.setAttribute('aria-hidden', !isOpen);
+    }
+
+    drawerBtn.addEventListener('click', () => toggleDrawer());
+    openDrawerHero.addEventListener('click', () => toggleDrawer(true));
+    drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+    const lezzetMainImg = document.getElementById('lezzetMainImg');
+    const lezzetPhotoBox = document.getElementById('lezzetPhotoBox');
+    document.querySelectorAll('[data-lezzet-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        lezzetPhotoBox.classList.remove('empty');
+        lezzetMainImg.classList.toggle('contain-fit', btn.dataset.fit === 'contain');
+        lezzetMainImg.src = btn.dataset.lezzetSrc;
+        document.querySelectorAll('[data-lezzet-src]').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    const aydDigitalMainImg = document.getElementById('aydDigitalMainImg');
+    const aydDigitalPhotoBox = document.getElementById('aydDigitalPhotoBox');
+    document.querySelectorAll('[data-ayd-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        aydDigitalPhotoBox.classList.remove('empty');
+        aydDigitalMainImg.src = btn.dataset.aydSrc;
+        document.querySelectorAll('[data-ayd-src]').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const copyText = document.getElementById('copyEmailText');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('adayusufdebbag@gmail.com');
+      copyText.textContent = 'E-posta kopyalandı!';
+      setTimeout(() => {
+        copyText.textContent = 'adayusufdebbag@gmail.com (Kopyala)';
+      }, 2000);
+    });
+
+    const kvkkModalBackdrop = document.getElementById('kvkkModalBackdrop');
+    function toggleKvkk(open) { kvkkModalBackdrop.classList.toggle('open', open); }
+    document.getElementById('openKvkkFromBanner').addEventListener('click', () => toggleKvkk(true));
+    document.getElementById('openKvkkFromFooter').addEventListener('click', () => toggleKvkk(true));
+    document.getElementById('kvkkClose').addEventListener('click', () => toggleKvkk(false));
+    kvkkModalBackdrop.addEventListener('click', (e) => { if (e.target === kvkkModalBackdrop) toggleKvkk(false); });
+
+    const cookieBanner = document.getElementById('cookieBanner');
+    setTimeout(() => cookieBanner.classList.add('show'), 600);
+    document.getElementById('cookieAccept').addEventListener('click', () => {
+      cookieBanner.classList.remove('show');
+    });
+    document.getElementById('cookieDecline').addEventListener('click', () => {
+      cookieBanner.classList.remove('show');
+    });
+
+    const bdayModalBackdrop = document.getElementById('bdayModalBackdrop');
+    function toggleBday(open) { bdayModalBackdrop.classList.toggle('open', open); }
+    document.getElementById('bdayClose').addEventListener('click', () => toggleBday(false));
+    bdayModalBackdrop.addEventListener('click', (e) => { if (e.target === bdayModalBackdrop) toggleBday(false); });
+
+    const nowDate = new Date();
+    if (nowDate.getFullYear() === 2026 && nowDate.getMonth() === 11 && nowDate.getDate() === 9) {
+      setTimeout(() => toggleBday(true), 450);
+    }
+
+    const WEB3FORMS_KEY = "cb3bdebb-e948-4816-a3fe-bb793c3f3952";
+
+    document.getElementById('bdayForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('visitorName').value.trim();
+      const message = document.getElementById('visitorMsg').value.trim();
+      const btn = document.getElementById('bdaySubmitBtn');
+      const status = document.getElementById('bdayStatus');
+
+      btn.textContent = "Gönderiliyor...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: name + " sana web sitenden 18. yaş hatırası bıraktı!",
+            name: name,
+            message: message
+          })
+        });
+        if (res.ok) {
+          status.style.display = "block";
+          e.target.reset();
+          setTimeout(() => toggleBday(false), 1800);
+        }
+      } finally {
+        btn.textContent = "Notu Gönder";
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
