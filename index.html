@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ada Yusuf Debbağ — Çok Yakında</title>
+  <title>Ada Yusuf Debbağ</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111114' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-weight='700' font-size='18' fill='%23F5F5F7'%3E%26lt;ayd/%26gt;%3C/text%3E%3Ccircle cx='50' cy='14' r='4' fill='%2322C55E'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -193,54 +193,6 @@
       margin-bottom: 36px;
     }
 
-    .countdown-bar {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      width: 100%;
-      max-width: 480px;
-      background: #111114;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px 8px;
-      margin-bottom: 34px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    .time-unit {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 4px 8px;
-    }
-
-    .time-unit:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 18%;
-      bottom: 18%;
-      width: 1px;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .time-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.6rem, 4vw, 2.15rem);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-
-    .time-label {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
     .social-links {
       display: flex;
       align-items: center;
@@ -317,7 +269,6 @@
     @media (max-width: 540px) {
       .nav-inner { padding: 14px 16px; }
       main { padding: 32px 16px; }
-      .countdown-bar { padding: 16px 4px; border-radius: 18px; }
       .social-links { gap: 18px; }
     }
   </style>
@@ -344,31 +295,12 @@
 
     <h1>
       Ada Yusuf Debbağ.
-      <span>Çok yakında burada.</span>
+      <span>Yayında.</span>
     </h1>
 
     <p class="desc">
-      Yazılım geliştirme ve dijital tasarım çalışmalarımı bir araya getiren yeni kişisel sitemi hazırlıyorum.
+      Yazılım geliştirme ve dijital tasarım çalışmalarımı bir araya getiren kişisel sitem yayında.
     </p>
-
-    <div class="countdown-bar" aria-label="Açılışa kalan süre">
-      <div class="time-unit">
-        <div class="time-num" id="days">00</div>
-        <div class="time-label">Gün</div>
-      </div>
-      <div class="time-unit">
-        <div class="time-num" id="hours">00</div>
-        <div class="time-label">Saat</div>
-      </div>
-      <div class="time-unit">
-        <div class="time-num" id="minutes">00</div>
-        <div class="time-label">Dakika</div>
-      </div>
-      <div class="time-unit">
-        <div class="time-num" id="seconds">00</div>
-        <div class="time-label">Saniye</div>
-      </div>
-    </div>
 
     <nav class="social-links" aria-label="Sosyal medya bağlantıları">
       <a href="https://www.linkedin.com/in/aydebbag/" target="_blank" rel="noopener noreferrer" class="social-item li">
@@ -390,34 +322,21 @@
 
   <footer>
     <div class="footer-inner">
-      <span>© 2026 Ada Yusuf Debbağ</span>
+      <span>© <span id="copyright-year">2026</span> Ada Yusuf Debbağ</span>
       <span>adayusufdebbag.com</span>
     </div>
   </footer>
 
   <script>
-    const targetDate = new Date(2026, 11, 9, 0, 0, 0).getTime();
-
-    function updateCountdown() {
-      const diff = targetDate - Date.now();
-      if (diff <= 0) {
-        window.location.replace("tasarim.html");
-        return;
+    function updateYear() {
+      const yearEl = document.getElementById("copyright-year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
       }
-
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("days").textContent = String(d).padStart(2, "0");
-      document.getElementById("hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    updateYear();
+    setInterval(updateYear, 60000);
   </script>
 </body>
 </html>
